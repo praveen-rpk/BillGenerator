@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Tax Invoice - Sadhana Enterprises</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 6px;
+      text-align: left;
+    }
+
+    .no-border {
+      border: none;
+    }
+
+    .header {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .sub-header {
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 20px;
+    }
+
+    input {
+      border: none;
+      border-bottom: 1px solid black;
+      background: transparent;
+      font-family: inherit;
+      font-size: inherit;
+      width: 100%;
+      padding: 2px 4px;
+      margin: 2px 0;
+      outline: none;
+    }
+
+    .inline-input {
+      display: inline-block;
+      width: 120px;
+    }
+
+    .full-width-input {
+      width: 98%;
+    }
+  </style>
+</head>
+<body>
+<form th:action="@{/generate-bill}" method="post">
+  <div class="section" style="text-align: center; margin-top: 40px; margin-bottom :40px">
+    <button type="submit" style="
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    ">
+      Generate this Bill
+    </button>
+  </div>
+
+  <div style="border: 2px solid black; padding: 20px;">
+    <div class="header">SADHANA ENTERPRISES</div>
+    <div class="sub-header">(SHAPING, TURNING & DRO MILLING WORKS)</div>
+    <div class="sub-header">No.1A, Charan Street, RMK Nagar, Perungalathur, Chennai - 600 048.</div>
+    <div class="sub-header">GSTIN: 33AFSPJ4567Q1ZK | Cell: 90420 57847 / 89395 08426</div>
+  
+    <hr>
+
+    <table>
+      <tr>
+        <td>
+          <strong>Detail of Receiver:</strong>
+          <input type="text" name="receiverDetails" class="full-width-input">
+        </td>
+        <td>
+          <strong>Invoice No.:</strong>
+          <input type="text" name="invoiceNumber" class="inline-input"><br>
+          <strong>Date:</strong>
+          <input type="date" name="invoiceDate" class="inline-input"><br>
+          <strong>D.C. No.:</strong>
+          <input type="text" name="dcNumber" class="inline-input"><br>
+          <strong>Date:</strong>
+          <input type="date" name="dcDate" class="inline-input">
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Detail of Consignee:</strong>
+          <input type="text" name="consigneeDetails" class="full-width-input">
+        </td>
+        <td>
+          <strong>P.O. NO.:</strong>
+          <input type="text" name="poNumber" class="inline-input"><br>
+          <strong>Dated:</strong>
+          <input type="date" name="poDate" class="inline-input"><br>
+          <strong>Dispatched Through:</strong>
+          <input type="text" name="dispatchedThrough" class="inline-input">
+        </td>
+      </tr>
+    </table>
+
+    <div class="section">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl. No.</th>
+            <th>Description of Goods</th>
+            <th>HSN / SAC</th>
+            <th>Quantity</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="item-rows">
+          <tr>
+            <td><input type="text" name="items[0].serialNumber"></td>
+            <td><input type="text" name="items[0].description"></td>
+            <td><input type="text" name="items[0].hsnOrSac"></td>
+            <td><input type="text" name="items[0].quantity"></td>
+            <td><input type="text" name="items[0].rate"></td>
+            <td><input type="text" name="items[0].amount"></td>
+            <td><button type="button" onclick="removeRow(this)">🗑️</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" onclick="addRow()">➕ Add Items</button>
+    </div>
+
+    <div class="section">
+      <table style="width: 100%; border: none;">
+        <tr>
+          <td style="border: none; width: 250px;"><strong>Total Invoice Amount in Words:</strong></td>
+          <td style="border: none;"><input type="text" name="totalAmountInWords" class="full-width-input"></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section" style="display: flex; justify-content: flex-end;">
+      <table style="width: 30%; border-collapse: collapse; table-layout: fixed;">
+        <colgroup>
+          <col style="width: 60%;">
+          <col style="width: 50%;">
+        </colgroup>
+        <tr>
+          <td><strong>Sub Total</strong></td>
+          <td><input type="text" name="subTotal"></td>
+        </tr>
+        <tr>
+          <td><strong>CGST @</strong></td>
+          <td><input type="text" name="cgst"></td>
+        </tr>
+        <tr>
+          <td><strong>SGST @</strong></td>
+          <td><input type="text" name="sgst"></td>
+        </tr>
+        <tr>
+          <td><strong>IGST @</strong></td>
+          <td><input type="text" name="igst"></td>
+        </tr>
+        <tr>
+          <td><strong>GRAND TOTAL</strong></td>
+          <td><input type="text" name="grandTotal"></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <strong>Bank Details:</strong><br><br>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        Bank Name:
+        <input type="text" name="bankName" style="width: 300px;">
+      </div><br>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        Branch Name:
+        <input type="text" name="branchName" style="width: 300px;">
+      </div><br>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        Bank A/c No:
+        <input type="text" name="accountNumber" style="width: 300px;">
+      </div><br>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        Bank IFSC Code:
+        <input type="text" name="ifscCode" style="width: 300px;">
+      </div>
+    </div>
+
+    <div class="section">
+      <strong>Terms & Conditions:</strong>
+    </div>
+
+    <div class="section" style="text-align: right; margin-top: 40px;">
+      <strong>For SADHANA ENTERPRISES</strong><br><br>
+      Authorized Signatory
+    </div>
+  </div>
+</form>
+
+<script>
+  let itemIndex = 1;
+
+  function addRow() {
+    const table = document.getElementById("item-rows");
+    const newRow = document.createElement("tr");
+    newRow.innerHTML = `
+      <td><input type="text" name="items[${itemIndex}].serialNumber"></td>
+      <td><input type="text" name="items[${itemIndex}].description"></td>
+      <td><input type="text" name="items[${itemIndex}].hsnOrSac"></td>
+      <td><input type="text" name="items[${itemIndex}].quantity"></td>
+      <td><input type="text" name="items[${itemIndex}].rate"></td>
+      <td><input type="text" name="items[${itemIndex}].amount"></td>
+      <td><button type="button" onclick="removeRow(this)">🗑️</button></td>
+    `;
+    table.appendChild(newRow);
+    itemIndex++;
+  }
+
+  function removeRow(button) {
+    const row = button.closest("tr");
+    row.remove();
+  }
+</script>
+
+</body>
+</html>

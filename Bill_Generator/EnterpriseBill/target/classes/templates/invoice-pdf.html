@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Tax Invoice - Sadhana Enterprises</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			font-size: 14px;
+			margin: 20px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th,
+		td {
+			border: 1px solid black;
+			padding: 6px;
+			text-align: left;
+			vertical-align: top;
+		}
+
+		.header {
+			text-align: center;
+			font-size: 18px;
+			font-weight: bold;
+		}
+
+		.sub-header {
+			text-align: center;
+			font-size: 14px;
+		}
+
+		.section {
+			margin-top: 20px;
+		}
+
+		.no-border {
+			border: none !important;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div style="border: 2px solid black; padding: 20px;">
+		<div class="header">SADHANA ENTERPRISES</div>
+		<div class="sub-header">(SHAPING, TURNING & DRO MILLING WORKS)</div>
+		<div class="sub-header">No.1A, Charan Street, RMK Nagar, Perungalathur, Chennai - 600 048.</div>
+		<div class="sub-header">GSTIN: 33AFSPJ4567Q1ZK | Cell: 90420 57847 / 89395 08426</div>
+
+		<hr />
+
+		<table>
+			<tr>
+				<td>
+					<strong>Detail of Receiver:</strong><br />
+					<span th:text="${bill.receiverDetails}">Receiver Details</span>
+				</td>
+				<td>
+					<strong>Invoice No.:</strong> <span th:text="${bill.invoiceNumber}"></span><br />
+					<strong>Date:</strong> <span th:text="${bill.invoiceDate}"></span><br />
+					<strong>D.C. No.:</strong> <span th:text="${bill.dcNumber}"></span><br />
+					<strong>Date:</strong> <span th:text="${bill.dcDate}"></span>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>Detail of Consignee:</strong><br />
+					<span th:text="${bill.consigneeDetails}">Consignee Details</span>
+				</td>
+				<td>
+					<strong>P.O. NO.:</strong> <span th:text="${bill.poNumber}"></span><br />
+					<strong>Dated:</strong> <span th:text="${bill.poDate}"></span><br />
+					<strong>Dispatched Through:</strong> <span th:text="${bill.dispatchedThrough}"></span>
+				</td>
+			</tr>
+		</table>
+
+		<div class="section">
+			<table>
+				<thead>
+					<tr>
+						<th>Sl. No.</th>
+						<th>Description of Goods</th>
+						<th>HSN / SAC</th>
+						<th>Quantity</th>
+						<th>Rate</th>
+						<th>Amount</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="item, iterStat : ${bill.items}">
+						<td th:text="${iterStat.index + 1}"></td>
+						<td th:text="${item.description}"></td>
+						<td th:text="${item.hsnOrSac}"></td>
+						<td th:text="${item.quantity}"></td>
+						<td th:text="${item.rate}"></td>
+						<td th:text="${item.amount}"></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="section">
+			<table style="width: 100%; border: none;">
+				<tr>
+					<td class="no-border" style="width: 250px;"><strong>Total Invoice Amount in Words:</strong></td>
+					<td class="no-border"><span th:text="${bill.totalAmountInWords}"></span></td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="section" style="display: flex; justify-content: flex-end; margin-top: 20px;">
+			<table style="width: 35%; border-collapse: collapse; float: right;">
+				<colgroup>
+					<col style="width: 60%;" />
+					<col style="width: 40%;" />
+				</colgroup>
+				<tr>
+					<td><strong>Sub Total</strong></td>
+					<td th:text="${bill.subTotal}" style="text-align: right;"></td>
+				</tr>
+				<tr>
+					<td><strong>CGST @</strong></td>
+					<td th:text="${bill.cgst}" style="text-align: right;"></td>
+				</tr>
+				<tr>
+					<td><strong>SGST @</strong></td>
+					<td th:text="${bill.sgst}" style="text-align: right;"></td>
+				</tr>
+				<tr>
+					<td><strong>IGST @</strong></td>
+					<td th:text="${bill.igst}" style="text-align: right;"></td>
+				</tr>
+				<tr>
+					<td><strong>GRAND TOTAL</strong></td>
+					<td th:text="${bill.grandTotal}" style="text-align: right; font-weight: bold;"></td>
+				</tr>
+			</table>
+		</div>
+
+
+		<div class="section">
+			<strong>Bank Details:</strong><br /><br />
+			<div>Bank Name: <span th:text="${bill.bankName}"></span></div><br />
+			<div>Branch Name: <span th:text="${bill.branchName}"></span></div><br />
+			<div>Bank A/c No: <span th:text="${bill.accountNumber}"></span></div><br />
+			<div>Bank IFSC Code: <span th:text="${bill.ifscCode}"></span></div>
+		</div>
+
+		<div class="section">
+			<strong>Terms & Conditions:</strong>
+		</div>
+
+		<div class="section" style="text-align: right; margin-top: 40px;">
+			<strong>For SADHANA ENTERPRISES</strong><br /><br />
+			Authorized Signatory
+		</div>
+	</div>
+
+</body>
+
+</html>
